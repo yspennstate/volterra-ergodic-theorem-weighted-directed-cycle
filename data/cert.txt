@@ -1,0 +1,27 @@
+r = ['1.581607', '1.969362', '1.581607', '1.969362']
+PASS  min r_i: 1.581607 > 1.5
+PASS  max r_i: 1.969362 < 2
+PASS  growth factor of u: 1.479500 >= 1.47
+PASS  loss factor of v: 0.520500 <= 0.53
+PASS  sum of x_u + x_v before exit: 0.052553 < 0.064
+PASS  (0.01+0.02)/0.47 bound used in text: 0.063830 < 0.064
+PASS  neutral log drift (0.55/0.45)*0.064: 0.078222 < 0.1
+PASS  log 1.47 > 1/3 (local duration <= 3(N+1)): 0.385262 > 0.333333333333333333333333333333333333333333333333333333333333
+PASS  neutral mass over the visit 3 e^0.1 (N+1)e^-M <= 3 e^0.1 * 0.01: 0.033155 < 0.034
+PASS  sum of 1 - x_i over the local visit: 0.098000 < 0.1
+PASS  Lipschitz error (1.1/0.45)*0.1: 0.244444 < 0.25
+PASS  |g T - D_1|: 4.855170 < 4.9
+PASS  -log(0.0045): 5.403678 < 5.41
+PASS  depth error of old loser 5.41 + 2*4.9 + 0.25: 15.460000 < 16
+PASS  max |log factor| over the simplex: 0.798508 < 0.8
+PASS  1200 * 0.8: 960.000000 <= 960
+PASS  depth after transition M - 0.1 - 960 with M >= 10000 vs -log 1e-4: 9039.900000 > 9.21034037197618273607196581873745683040440595451509190413331
+PASS  new resident factor 1 + 0.5*0.01 - 0.55*1e-4: 1.004945 > 1.0049
+PASS  0.01 * 1.0049^1200: 3.527081 > 1
+PASS  one-passage error 16 + 960: 976.000000 <= 1000
+PASS  two-passage error 2*1000 + 1000: 3000.000000 <= 3000
+D = 150000 log 2 = 103972.0771
+PASS  initial losing mass 1/125 in [a*delta, delta]: 0.008000 >= 0.0045
+PASS  initial losing mass 1/125 <= delta: 0.008000 <= 0.01
+PASS  induction over pairs of passages checked for k = 0..399
+ALL PASS

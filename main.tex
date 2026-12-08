@@ -1,0 +1,524 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[The ergodic theorem on a weighted directed cycle]{The ergodic theorem for Volterra quadratic operators on a weighted directed cycle}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Problem~5 of Ganikhodzhaev and Rozikov asks for the skew-symmetric matrices $A$ for which the Volterra operator $V(x)_i=x_i(1+(Ax)_i)$ on the simplex satisfies Ulam's ergodic theorem, that is, for which the Ces\`aro means of every orbit converge. We answer it when the interaction graph is a single directed cycle through all $m\ge3$ types with strengths $0<w_i<1$. For $m=3$ the answer, that the ergodic theorem fails, is due to Ganikhodzhaev and Zanin; the result is new for $m\ge4$. Put $g_i=\log(1+w_i)$ and $l_i=-\log(1-w_i)$. The ergodic theorem holds if and only if $m$ is even and for one of the two parity classes $I$ of the cycle $\prod_{i\in I}g_i\ge\prod_{j\notin I}l_j$; equality is allowed, and then every orbit converges. Otherwise a nonempty open set of interior points has divergent Ces\`aro means. The answer depends on the strengths and not only on the signed graph. We also show that for balanced four-cycles ($w_0w_2=w_1w_3$) every interior point off the segment of fixed points has divergent means, decide the ergodic theorem, in the form required at every initial point, for every Volterra operator on four types with entries of modulus less than one, give a sufficient test for general matrices by linear programming on the faces, and exhibit a four-cycle with an open set of convergent orbits and an open set of divergent ones, including an explicit rational initial point whose Ces\`aro means diverge.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A Volterra quadratic stochastic operator on $S^{m-1}=\{x\in\mathbb R^m:x_i\ge0,\ \sum_ix_i=1\}$ has the form
+\[
+ V(x)_i=x_i\bigl(1+(Ax)_i\bigr),\qquad i=1,\dots,m,
+\]
+where $A=(a_{ij})$ is skew-symmetric with $|a_{ij}|\le1$. On the basis of numerical experiments Ulam conjectured that the Ces\`aro means $\frac1n\sum_{k<n}V^k(x)$ converge for every quadratic stochastic operator and every $x$~\cite{Ula60,SU64}; Zakharevich showed that this fails for the Volterra operator of the three-cycle with unit strengths~\cite{Zak78}. Ganikhodzhaev and Rozikov~\cite[\S3, Problem~5]{GR09} ask: \emph{Find necessary and sufficient conditions on matrix $A$ of Volterra QSO under which the ergodic theorem is true for the Volterra QSO on $S^{m-1}$, $m\geq2$.} There the ergodic theorem means convergence of the Ces\`aro means for every $x\in S^{m-1}$; for the wider theory see the survey of Ganikhodzhaev, Mukhamedov and Rozikov~\cite{GMR11}. Two weaker readings are also in use: convergence for Lebesgue-almost every $x$~\cite[Definition~1.3]{GJM12}, and convergence of the time averages of every continuous function at points in general position~\cite[Definition~1]{GZ12}. We call the three properties (E), (E$_{\rm ae}$) and (E$_{\rm gp}$).
+
+We answer Problem~5 for the class of matrices whose interaction graph is one directed cycle through all types, with strengths in $(0,1)$. Number the types by $\mathbb Z_m$, $m\ge3$, and let
+\begin{equation}\label{eq:cycle}
+ a_{i,i+1}=w_i,\qquad a_{i+1,i}=-w_i,\qquad 0<w_i<1,
+\end{equation}
+all other entries being zero, so that $(Ax)_i=w_ix_{i+1}-w_{i-1}x_{i-1}$ and type $i$ gains from type $i+1$. At the vertex $e_i$ type $i-1$ grows by the factor $1+w_{i-1}$, type $i+1$ decays by the factor $1-w_i$, and every other type is neutral. Put
+\[
+ g_i=\log(1+w_i),\qquad l_i=-\log(1-w_i),
+\]
+so $0<g_i<w_i<l_i$. For even $m$ the two parity classes of $\mathbb Z_m$ are $\{0,2,\dots\}$ and $\{1,3,\dots\}$. We say that a parity class $I$ \emph{passes} if
+\begin{equation}\label{eq:test}
+ \prod_{i\in I}g_i\ \ge\ \prod_{j\notin I}l_j .
+\end{equation}
+At most one class passes, since multiplying the two inequalities would give $\prod_ig_i\ge\prod_il_i$.
+
+\begin{theorem}\label{thm:main}
+Let $V$ be the Volterra operator of~\eqref{eq:cycle}.
+\begin{enumerate}
+\item[(i)] If $m$ is even and a parity class $I$ passes, then every orbit of $V$ converges. If $x$ has full support, the limit lies on the face $\{y:y_j=0\text{ for }j\notin I\}$, every point of which is fixed, and $\sum_{t\ge0}\sum_{j\notin I}V^t(x)_j<\infty$ with the explicit bound~\eqref{eq:bound}.
+\item[(ii)] If $m$ is odd, or $m$ is even and neither class passes, then there is a nonempty open set $U$ of interior points such that for every $x\in U$ the Ces\`aro means of $V^t(x)$ diverge and the $\omega$-limit set of $x$ contains every vertex.
+\end{enumerate}
+Consequently each of (E), (E$_{\rm ae}$) and (E$_{\rm gp}$) holds for $V$ if and only if $m$ is even and some parity class passes.
+\end{theorem}
+
+The last sentence follows from (i) and (ii), because a nonempty open set has positive measure and is not meagre. The theorem includes the case of equality in~\eqref{eq:test}. For the four-cycle with strengths $(\frac12,\frac13,\frac12,\frac13)$ the class $\{0,2\}$ passes with equality, since $\log\frac32=-\log\frac23$, and every orbit converges; for the four-cycle with all strengths $\frac12$ neither class passes ($0.164<0.480$) and an open set of interior points has divergent means. The two operators have the same signed graph, so the answer to Problem~5 depends on the strengths and not only on the signs of the entries. For $m=3$ the signs alone decide (see the discussion of prior work below).
+
+The proof of~(i) uses the Lyapunov function $\prod_{i\in I}x_i^{p_i}$ with weights chosen from~\eqref{eq:test}, together with a variance term in Jensen's inequality which makes the increase strict at equality. The proof of~(ii) follows orbits along the heteroclinic cycle $e_0\to e_{m-1}\to\dots\to e_1\to e_0$; the difficulty is that at each vertex all but two types are neutral, so the transverse directions are not hyperbolic, and we keep track of the logarithmic depths of all small coordinates (Proposition~\ref{prop:passage}).
+
+For balanced four-cycles we obtain a stronger conclusion by a different argument.
+
+\begin{theorem}\label{thm:balanced}
+Let $m=4$ and $w_0w_2=w_1w_3$. The interior fixed points of $V$ form a segment, and every interior point that is not fixed has divergent Ces\`aro means. Boundary orbits converge.
+\end{theorem}
+
+Face invariance turns Theorem~\ref{thm:main} into an obstruction for larger matrices, and for four types it gives a complete answer.
+
+\begin{corollary}\label{cor:four}
+Let $m\le4$ and $|a_{ij}|<1$ for all $i,j$. Then (E) holds if and only if either the directed graph of $A$ (an edge $i\to j$ when $a_{ij}>0$) has no directed cycle, or $m=4$, the graph is a directed four-cycle with both diagonal entries zero, and one parity class of the cycle passes~\eqref{eq:test}.
+\end{corollary}
+
+For general matrices with $|a_{ij}|<1$ we prove that (E) holds whenever, for every nonempty set $U$ of types, some probability vector $p$ on $U$ satisfies $\sum_{i\in U}p_i\log(1+a_{ij})\ge0$ for all $j\in U$ (Theorem~\ref{thm:lp}). This condition is checked by linear programming, it covers graphs with many overlapping cycles, and by Corollary~\ref{cor:lpfour} it is also necessary when $m\le4$.
+
+Finally, Section~\ref{sec:example} treats the four-cycle with strengths $(\frac12,\frac{11}{20},\frac12,\frac{11}{20})$, which is system~(10) of~\cite{GEMM25} with $a=d=\frac{11}{20}$, $b=c=\frac12$. Both classes fail, so there is an open set of divergent orbits; there is also an open set of orbits converging to the edge between types~$1$ and~$3$ (Proposition~\ref{prop:conv}), the Ces\`aro means of the divergent orbits accumulate exactly on a segment of that edge (Proposition~\ref{prop:osc}), and the rational point $(\frac{124}{125}-2h,\frac1{125},h,h)$ with $h=2^{-150000}$ has divergent Ces\`aro means (Proposition~\ref{prop:rational}).
+
+\subsection*{Prior work}
+For three types the answer is known. Ganikhodzhaev and Zanin~\cite{GZ04} proved that the Volterra operator $(x,y,z)\mapsto(x(1+ay-bz),y(1-ax+cz),z(1+bx-cy))$ with $a,b,c\in[-1,1]$ violates the ergodic theorem when $a,b,c$ are nonzero and of the same sign (quoted in~\cite[Theorem~3]{GR09}); when they are not, the graph has no directed cycle and every orbit converges, so this is the complete answer, stated as an equivalence in~\cite[Theorem~1]{GZ12}; in particular it answers Problem~4 of~\cite{GR09}. It includes unit strengths. For four types Ganikhodjaev and Zanin~\cite{GZ12} split the matrices into three classes, according to whether some row is nonnegative, some row is nonpositive, or neither, and prove that the third class is non-ergodic~\cite[Theorem~3]{GZ12}, assuming in that section that all $a_{ij}$ are different from $0$ and $1$; this excludes the four-cycle~\eqref{eq:cycle}, whose diagonal entries vanish, and Theorem~\ref{thm:main} shows that their conclusion does not extend to it. Their proof uses that the mean time spent outside small neighbourhoods of the vertices is zero~\cite[Theorem~5]{GZ12}, the mechanism we use in Section~\ref{sec:div}; and their \S4 introduces the functions $\prod_ix_i^{\lambda_i}$, the ratios $\prod_i(1+(Ax)_i)^{\lambda_i}$, and the matrix $\tilde B=(-\log(1-\tilde a_{ij}))$ with the vertex condition $\tilde B\lambda>0$~\cite[Proposition~3]{GZ12}; here $\tilde B=-B^{\mathsf T}$ for the matrix $B$ of our test~\eqref{eq:lp}. The regularity of operators whose graph has no directed cycle goes back to the tournament methods of R.~N.~Ganikhodzhaev~\cite{Gan93}. For extremal operators (all $|a_{ij}|=1$) Ganikhodjaev, Jamilov and Mukhitdinov showed that a Hamiltonian cycle forces non-ergodicity for $m\le4$~\cite[Theorem~3.1]{GJM12}, and Ganikhodjaev, Ganikhodjaev and Jamilov related extremal operators to zero-sum games~\cite{GGJ15}. Further non-ergodic and historic classes of Lotka--Volterra operators were found by Saburov~\cite{Sab15a,Sab15b}, Jamilov and Ladra~\cite{JL16}, Mukhamedov, Jamilov and Pirnapasov~\cite{MJP19} and Jamilov and Mukhamedov~\cite{JM22a,JM22b,JM24,JM26}. Ganikhodzhaev, Eshmamatova, Muminov and Masharipov~\cite{GEMM25} studied the four-cycle as system~(10): for $ad=bc$ (our balanced case) they state that the $\omega$-limit set of an interior point off the fixed segment is infinite and lies on the boundary, and for $ad>bc$ their Fig.~7 depicts the limit sets on the edge $\Gamma_{24}$; they state no theorem on Ces\`aro means. Ganikhodzhaev, Masharipov and Bekturdieva~\cite{GMB25} also study degenerate Lotka--Volterra operators on $S^3$, determining invariant polytopes and the $\alpha$- and $\omega$-limit sets of trajectories. Mukhamedov, Pah and Rosli~\cite{MPR26} construct a positive-measure set of orbits with divergent averages for a four-type Lotka--Volterra operator whose opposite edges $\Gamma_{13}$ and $\Gamma_{24}$ consist of fixed points and whose only interior fixed point is the centre; the quadratic four-cycle~\eqref{eq:cycle} has no interior fixed point when it is unbalanced and a segment of them when it is balanced, so it is a different operator. Mukhamedov~\cite[Definition~11.3 and Corollary~11.8]{Muk26} gives a criterion for historic behaviour of every non-fixed interior orbit of a Lotka--Volterra map with a unique interior fixed point, under cyclic coding and residence hypotheses that are to be verified model by model. In continuous and discrete time, time averages near attracting heteroclinic cycles were analysed by Gaunersdorfer~\cite{Gau92}, weighted products $\prod_ix_i^{p_i}$ were used for discrete Lotka--Volterra maps by Hofbauer, Hutson and Jansen~\cite{HHJ87}, and the stability of heteroclinic cycles of competitive maps is decided by products of logarithmic rates in~\cite{JNW16}; our ratios $r_i=l_i/g_{i-1}$ and block products are the analogue of these characteristic quantities.
+
+What is new here is the following. We have not found in the literature a necessary and sufficient condition on the strengths for any cycle of length $m\ge4$, and Theorem~\ref{thm:main} gives one for every length; for $m=3$ it recovers, for strengths below one and with an open set of divergent points, the theorem of Ganikhodzhaev and Zanin. It covers the equality case, which needs the variance term of Lemma~\ref{lem:jensen}, and the non-hyperbolic situation in which every type other than the invader and the loser is neutral at a vertex. Theorem~\ref{thm:balanced} proves divergence at every non-fixed interior point of a balanced four-cycle; for this case \cite{GEMM25} describe the $\omega$-limit sets but do not consider Ces\`aro means. Corollary~\ref{cor:four} completes the four-type case under (E) when zero entries are allowed, and the linear-programming test of Theorem~\ref{thm:lp} with its bipartite family is new. The coexistence of convergent and divergent open sets in Section~\ref{sec:example} shows that, for system~(10) with $ad>bc$, an open set of interior orbits does not approach the edge $\Gamma_{24}$ shown in~\cite[Fig.~7]{GEMM25}; their $\omega$-limit sets contain all four vertices. We do not treat unit strengths, which are covered by~\cite{GZ04} for $m=3$ only, nor general matrices with interacting cycles; see the open problems at the end.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $A$ is skew-symmetric with $|a_{ij}|\le1$, and $\alpha=\max_{i,j}|a_{ij}|$. We write $x(t)=V^t(x)$, $\|\cdot\|_1$ for the $\ell^1$ norm, $\operatorname{supp}x=\{i:x_i>0\}$, and $f_k(x)=\log(1+(Ax)_k)$.
+
+\begin{lemma}\label{lem:basic}
+(a) $V$ maps $S^{m-1}$ into itself, $V(x)_k\ge x_k^2$, and $\operatorname{supp}V(x)=\operatorname{supp}x$. If $\alpha<1$, then $V(x)_k\ge(1-\alpha)x_k$.
+(b) If $\alpha<1$, then $|f_k|\le-\log(1-\alpha)$ on $S^{m-1}$ and $|f_k(x)-f_k(y)|\le\frac{\alpha}{1-\alpha}\|x-y\|_1$.
+\end{lemma}
+
+\begin{proof}
+(a) $\sum_kx_k(Ax)_k=x^{\mathsf T}Ax=0$, and $1+(Ax)_k\ge1-\sum_{i\ne k}x_i=x_k$; if $\alpha<1$ also $1+(Ax)_k\ge1-\alpha$. (b) $1+(Ax)_k\in[1-\alpha,1+\alpha]$, $\log(1+\alpha)\le-\log(1-\alpha)$, $|(Ax)_k-(Ay)_k|\le\alpha\|x-y\|_1$, and $\log$ is $\frac1{1-\alpha}$-Lipschitz on $[1-\alpha,\infty)$.
+\end{proof}
+
+The directed graph $G(A)$ has an edge $i\to j$ when $a_{ij}>0$.
+
+\begin{lemma}\label{lem:acyclic}
+If the subgraph of $G(A)$ induced on $\operatorname{supp}x$ has no directed cycle, then $x(t)$ converges.
+\end{lemma}
+
+\begin{proof}
+Order $\operatorname{supp}x$ so that every edge points forward, and let $P$ be an initial segment. By skew symmetry the increment of $\sum_{i\in P}x_i$ is $\sum_{i\in P,\,j\notin P}a_{ij}x_ix_j\ge0$, since every edge between $P$ and its complement points out of $P$. Each such sum is nondecreasing and at most one, so it converges, and each coordinate is a difference of two of them.
+\end{proof}
+
+\begin{lemma}\label{lem:jensen}
+Let $\pi$ be a probability vector on a finite set and $0<y_j\le2$. Then
+\[
+ \log\sum_j\pi_jy_j\ \ge\ \sum_j\pi_j\log y_j+\frac18\Var_\pi(y),\qquad \Var_\pi(y)=\frac12\sum_{j,k}\pi_j\pi_k(y_j-y_k)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+$\varphi(t)=\log t+t^2/8$ has $\varphi''(t)=-t^{-2}+\frac14\le0$ on $(0,2]$, so $\varphi(\sum\pi_jy_j)\ge\sum\pi_j\varphi(y_j)$, which is the claim.
+\end{proof}
+
+The next lemma converts convergence of Ces\`aro means into equations for the time shares.
+
+\begin{lemma}\label{lem:shares}
+Let $\alpha<1$ and let $x(t)$ be an orbit with labels $c(t)\in\{1,\dots,m\}$ such that $\frac1n\sum_{t<n}(1-x_{c(t)}(t))\to0$. If $\frac1n\sum_{t<n}x(t)\to q$, then $\frac1n\#\{t<n:c(t)=i\}\to q_i$ for each $i$, and for each $j$ with $x_j(0)>0$
+\[
+ \lim_{n\to\infty}\frac1n\log x_j(n)=\sum_iq_i\log(1+a_{ji}).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $|x_i(t)-\mathbf 1[c(t)=i]|\le1-x_{c(t)}(t)$, the shares have the same limits as the Ces\`aro means. By Lemma~\ref{lem:basic}(b) and $\|x-e_c\|_1=2(1-x_c)$, $|f_j(x(t))-f_j(e_{c(t)})|\le\frac{2\alpha}{1-\alpha}(1-x_{c(t)}(t))$. Now $\log x_j(n)=\log x_j(0)+\sum_{t<n}f_j(x(t))$ and $f_j(e_i)=\log(1+a_{ji})$.
+\end{proof}
+
+For the cycle~\eqref{eq:cycle}, $\log(1+a_{ji})$ equals $g_j$ for $i=j+1$, $-l_{j-1}$ for $i=j-1$, and $0$ otherwise.
+
+\begin{lemma}\label{lem:product}
+Let $q$ be a probability vector on $\mathbb Z_m$ with $g_jq_{j+1}=l_{j-1}q_{j-1}$ for every $j$. Then $m$ is even and some parity class $I$ satisfies $\prod_{i\in I}g_i=\prod_{j\notin I}l_j$.
+\end{lemma}
+
+\begin{proof}
+Choose $h$ with $q_h>0$ and let $C=h+2\mathbb Z_m$. For $k\in C$ the equation at $j=k+1$ reads $g_{k+1}q_{k+2}=l_kq_k$, so $q_k>0$ implies $q_{k+2}>0$ and $q>0$ on $C$. Multiplying these equations over $k\in C$ and cancelling $\prod_{k\in C}q_k=\prod_{k\in C}q_{k+2}>0$ gives $\prod_{k\in C}g_{k+1}=\prod_{k\in C}l_k$. If $m$ is odd, $C=\mathbb Z_m$ and this says $\prod g_i=\prod l_i$, which is false since $g_i<l_i$. If $m$ is even, $C$ is a parity class and $I=C+1$ is the other one.
+\end{proof}
+
+\section{Convergence when a parity class passes}\label{sec:conv}
+
+Let $m$ be even and let $I$ pass~\eqref{eq:test}. Orbits whose support is a proper subset of $\mathbb Z_m$ converge by Lemmas~\ref{lem:basic}(a) and~\ref{lem:acyclic}, since the cycle minus a vertex is a union of directed paths. Let $x$ have full support.
+
+\emph{Weights.} As $j$ runs over $\mathbb Z_m\setminus I$, the pairs $(j-1,j+1)$ run once around $I$ in steps of two. We need positive $p_i$, $i\in I$, with $\sum_{i\in I}p_i=1$ and
+\begin{equation}\label{eq:ratio}
+ p_{j-1}g_{j-1}\ \ge\ p_{j+1}l_j\qquad(j\notin I).
+\end{equation}
+This asks for ratios $\rho_j=p_{j+1}/p_{j-1}\le g_{j-1}/l_j$ whose product around $I$ is one. The product of the upper bounds is $\prod_{i\in I}g_i/\prod_{j\notin I}l_j\ge1$, so dividing each bound by the geometric mean of the bounds gives admissible ratios, and normalising gives $p$.
+
+\emph{Lyapunov function.} Let $P(x)=\prod_{i\in I}x_i^{p_i}$, $s=\sum_{i\in I}x_i$ and $\gamma=\frac18(\min_{i\in I}p_i)(\min_jw_j)^2$. We claim
+\begin{equation}\label{eq:lyap}
+ \log P(Vx)-\log P(x)\ \ge\ \gamma\,s(1-s).
+\end{equation}
+For $i\in I$, $1+(Ax)_i=\sum_jx_j(1+a_{ij})$ with $0<1+a_{ij}\le2$, so by Lemma~\ref{lem:jensen} with $\pi=x$,
+\[
+ \log(1+(Ax)_i)\ \ge\ x_{i+1}g_i-x_{i-1}l_{i-1}+\frac18\Var_x(1+a_{i\cdot}).
+\]
+Weighting by $p_i$ and collecting the coefficient of each $x_j$, $j\notin I$, the first part becomes
+\[
+ \sum_{j\notin I}x_j\bigl(p_{j-1}g_{j-1}-p_{j+1}l_j\bigr)\ \ge\ 0
+\]
+by~\eqref{eq:ratio}. In the variance, keep the pairs $(j,k)$ with $j\notin I$, $k\in I$; since $I$ is a parity class, $a_{ik}=0$ for $i,k\in I$, so $\Var_x(1+a_{i\cdot})\ge s\sum_{j\notin I}x_ja_{ij}^2$. Each $j\notin I$ has the neighbour $j-1\in I$ with $a_{j-1,j}^2=w_{j-1}^2$, so
+\[
+ \sum_{i\in I}\frac{p_i}8\Var_x(1+a_{i\cdot})\ \ge\ \frac{\min p}{8}\,s\sum_{j\notin I}x_jw_{j-1}^2\ \ge\ \gamma s(1-s).
+\]
+This proves~\eqref{eq:lyap}, including the case of equality in~\eqref{eq:test}.
+
+\emph{Summability.} By weighted AM--GM, $P(x)\le\sum_ip_ix_i\le s$, and $P\le1$. By~\eqref{eq:lyap}, $P(x(t))$ is nondecreasing, so $s(t)\ge P(x(0))=:P_0>0$, and summing~\eqref{eq:lyap},
+\begin{equation}\label{eq:bound}
+ \sum_{t\ge0}\bigl(1-s(t)\bigr)\ \le\ \frac{-\log P_0}{\gamma P_0}.
+\end{equation}
+For $i\in I$, $|x_i(t+1)-x_i(t)|\le w_ix_{i+1}+w_{i-1}x_{i-1}\le1-s(t)$, so $x_i(t)$ converges; the coordinates outside $I$ tend to zero. Since $a_{ik}=0$ for $i,k\in I$, every point of the face spanned by $I$ is fixed. This proves Theorem~\ref{thm:main}(i).
+
+\section{One passage near a vertex}\label{sec:passage}
+
+From now on $V$ is the cycle operator~\eqref{eq:cycle}, $k=m-2$, $a=1-\max_iw_i$ and $\lambda=-\log a$, so that every one-step logarithmic factor has modulus at most $\lambda$ (Lemma~\ref{lem:basic}(b)). Constants may depend on $m$, the strengths and $\delta$, but never on the depths below.
+
+\emph{Entries.} Let $0<\delta\le\delta_0:=\frac1{16}\min_jw_j$. A point $x$ in the interior is an \emph{entry at $i$} if
+\[
+ a\delta\le x_{i+1}\le\delta,
+\]
+and its \emph{depth vector} is $D=(D_1,\dots,D_k)$ with $D_h=-\log x_{i-h}$. Thus $D_1$ is the depth of the invader $u=i-1$, $x_{i+1}$ is the loser $v=i+1$, and $D_2,\dots,D_k$ are the depths of the types $i-2,\dots,i+2$, which are neutral at $e_i$. Write $M=\min_hD_h$ and $N=\max_hD_h$, and let $r_i=l_i/g_{i-1}$.
+
+\begin{proposition}\label{prop:passage}
+There are $M_0$ and $C$ such that the following holds. Let $x$ be an entry at $i$ with depth vector $D$, $M\ge M_0$ and $(N+1)e^{-M/2}\le1$. Then there is $\tau\ge1$ such that $x(\tau)$ is an entry at $i-1$, $x_i(t)>\delta$ for $0\le t<\tau$, and the depth vector $D'$ of $x(\tau)$ satisfies
+\begin{equation}\label{eq:passage}
+ |D'_h-D_{h+1}|\le C\ (1\le h<k),\qquad |D'_k-r_iD_1|\le C .
+\end{equation}
+Moreover $|\tau-D_1/g_{i-1}|\le C$ and $\sum_{t<\tau}(1-x_i(t))\le C$.
+\end{proposition}
+
+For $m=3$ there are no neutral types and~\eqref{eq:passage} reads $D_1'=r_iD_1+O(1)$.
+
+\begin{proof}
+\emph{Vertex bounds.} If $1-x_i\le4\delta$, then the factor of $v$ is $1+w_{i+1}x_{i+2}-w_ix_i\le1-w_i+8\delta\le\theta_-:=1-\frac12\min_jw_j$ and the factor of $u$ is $1+w_{i-1}x_i-w_{i-2}x_{i-2}\ge\theta_+:=1+\frac12\min_jw_j$.
+
+\emph{Local part.} Let $T$ be the first $t$ with $x_u(t)\ge\delta$, let $S$ be the first $t$ at which some neutral coordinate $x_{i-h}$, $2\le h\le k$, exceeds $e^{-M/2}$, and let $T^*=\min(T,S)$. Take $M_0$ so large that $e^{-M_0}<\delta$ (hence $T\ge1$) and $ke^{-M_0/2}\le\delta$. By induction on $t<T^*$: $x_u(t)<\delta$, $x_v(t)\le\delta$ and the neutral coordinates are at most $e^{-M/2}$, so $1-x_i(t)\le3\delta$, the vertex bounds apply, and $x_v(t+1)\le\theta_-x_v(t)\le\delta$. In particular $x_i(t)\ge1-3\delta>\delta$ for $t<T^*$. Since $x_u(t)\ge\theta_+^te^{-D_1}$ for $t<T^*$ and $x_u(T^*-1)<\delta<1$, we have $T^*\le1+D_1/\log\theta_+\le C_1(N+1)$. Over $t<T^*$, $\sum x_v\le\delta/(1-\theta_-)$, $\sum x_u\le\delta\theta_+/(\theta_+-1)$ (a reverse geometric sum ending below $\delta$), and the neutral coordinates contribute at most $kC_1(N+1)e^{-M/2}\le kC_1$. Hence $\sum_{t<T^*}(1-x_i(t))\le C_3$.
+
+A neutral type $j=i-h$, $2\le h\le k$, has $f_j(e_i)=0$, so by Lemma~\ref{lem:basic}(b), $|f_j(x)|\le L\|x-e_i\|_1=2L(1-x_i)$ with $L=\max_jw_j/a$. Therefore $|\log x_j(t)+D_h|\le2LC_3$ for $t\le T^*$. If $M_0>4LC_3$, this gives $x_j(S)\le e^{-M/2}$ whenever $S\le T$, contradicting the definition of $S$; so $T^*=T$.
+
+The same Lipschitz bound applied to $f_u-g_{i-1}$ and $f_v+l_i$ gives
+\[
+ \bigl|\log x_u(T)+D_1-g_{i-1}T\bigr|\le2LC_3,\qquad \bigl|\log x_v(T)-\log x_v(0)+l_iT\bigr|\le2LC_3 .
+\]
+Since $\delta\le x_u(T)\le2\delta$ and $a\delta\le x_v(0)\le\delta$, it follows that $|g_{i-1}T-D_1|\le C$ and $|-\log x_v(T)-r_iD_1|\le C$, and the neutral depths at time $T$ are within $2LC_3$ of their entry values.
+
+\emph{Transition.} On the edge $\{y:y_i+y_u=1\}$ the $u$-coordinate evolves by $\phi(z)=z+w_{i-1}z(1-z)$, which is increasing with $\phi(z)>z$ on $(0,1)$. Let $L_0$ be the least $n$ with $\phi^n(\delta)>1-\delta/2$; then $\phi^{L_0}(z)>1-\delta/2$ for all $z\ge\delta$. At time $T$ the mass off this edge is $x_v(T)+\sum_{h\ge2}x_{i-h}(T)\le e^{-r_{\min}M+C}+ke^{-M/2}$, so $x(T)$ is within $\ell^1$ distance $\varepsilon(M)\to0$ of a point $\bar y$ of the edge with $\bar y_u\ge\delta$. By uniform continuity of $V^{L_0}$ on the simplex, after enlarging $M_0$ we get $x_i(T+L_0)<\delta$. Since $x_i(T)\ge1-x_u(T)-x_v(T)-ke^{-M/2}\ge1-4\delta>\delta$, the first time $\tau>T$ with $x_i(\tau)\le\delta$ satisfies $\tau\in(T,T+L_0]$. Since $x_i>1-3\delta>\delta$ during the local part, $\tau$ is also the first time $t\ge1$ with $x_i(t)\le\delta$, and $x_i(\tau)\ge ax_i(\tau-1)>a\delta$ by Lemma~\ref{lem:basic}(a). So $x(\tau)$ is an entry at $i-1$, whose loser is $i$. Over $[T,\tau]$ every logarithmic coordinate changes by at most $\lambda L_0$ and $\sum(1-x_i)$ grows by at most $L_0$. The depth vector of the entry at $i-1$ lists $i-2,\dots,i+2$ and then $i+1=v$, which gives~\eqref{eq:passage}, and $\tau=T+O(1)$.
+\end{proof}
+
+\section{Divergence when no class passes}\label{sec:div}
+
+Let the linear part of~\eqref{eq:passage} be $\Lambda_i(D)=(D_2,\dots,D_k,r_iD_1)$. Each passage lowers the resident index by one and moves the first slot to the end. Let $H=\operatorname{lcm}(m,k)$. After $H$ passages both the resident and the order of the slots return, and the composition of the $H$ maps $\Lambda$ is diagonal. A slot first moved at resident $b$ is multiplied, every $k$ passages, by $r_b,r_{b-k},r_{b-2k},\dots$, that is $H/k$ times; since $-k\equiv2\pmod m$, its multiplier is
+\[
+ R_b=\prod_{t=0}^{H/k-1}r_{b+2t}.
+\]
+For odd $m$, $\gcd(m,k)=1$, $H/k=m$, and $R_b=\prod_il_i/\prod_ig_i>1$. For even $m$, $H/k=m/2$ and $R_b=\prod_{i\equiv b}l_i/\prod_{j\not\equiv b}g_j$, which exceeds one exactly when the class $\{j\not\equiv b\}$ fails~\eqref{eq:test}. So under the hypothesis of Theorem~\ref{thm:main}(ii), $R_{\min}=\min_bR_b>1$. Let $R_{\max}=\max_bR_b$ and fix $1<\mu<R_{\min}$, $\nu>R_{\max}$.
+
+\emph{Bookkeeping over a block.} Within a block, the composition of the first $s$ maps $\Lambda$ is a permutation matrix times a diagonal matrix with entries in $[\beta,B]$, where $\beta=\min(1,\min_ir_i)^H$ and $B=\max(1,\max_ir_i)^H$. If every passage of the block satisfies~\eqref{eq:passage}, the errors accumulate to at most $K=CHB$ in every slot. Hence if the depths at the start of a block lie in $[M',N']$, every intermediate depth vector has entries in $[\beta M'-K,BN'+K]$ and the depths at the end lie in $[R_{\min}M'-K,R_{\max}N'+K]$.
+
+\emph{The open set.} Fix $\delta=\delta_0$ and $i_0\in\mathbb Z_m$, let $D>0$, and let $U_D$ be the set of interior points with $a\delta<x_{i_0+1}<\delta$ and $D<-\log x_{i_0-h}<2D$ for $1\le h\le k$. It is open, and nonempty once $\delta+ke^{-D}<1$. We claim that for $D$ large every $x\in U_D$ performs infinitely many passages and that the entry depths at the start of block $n$ lie in $[\mu^nD,2\nu^nD]$. For $n=0$ this is the definition. If it holds for block $n$, every intermediate depth vector of the block has minimum at least $\beta\mu^nD-K$ and maximum at most $2B\nu^nD+K$; by $\mu^n\ge1+n(\mu-1)$, the inequalities $\beta\mu^nD-K\ge M_0$ and
+\[
+ \bigl(2B\nu^nD+K+1\bigr)\exp\bigl[-(\beta\mu^nD-K)/2\bigr]\le1
+\]
+hold for all $n\ge0$ once $D$ is large, because the logarithm of the left side grows linearly in $n$ with slope $\log\nu$ while the exponent grows at least linearly with slope $\beta(\mu-1)D/2$. So Proposition~\ref{prop:passage} applies to every passage of the block, and at its end the depths lie in $[R_{\min}\mu^nD-K,2R_{\max}\nu^nD+K]\subset[\mu^{n+1}D,2\nu^{n+1}D]$ once $D\ge K/(R_{\min}-\mu)$ and $D\ge K/(2(\nu-R_{\max}))$. This proves the claim; we take $U=U_D$ for such $D$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:main}(ii)}]
+Let $x\in U$, and label each time $t$ by the resident $c(t)$ of the passage containing it. The minimum depth at the entries tends to infinity, so by Proposition~\ref{prop:passage} the passage lengths tend to infinity and the number of passages begun before time $n$ is $o(n)$. Since each passage contributes at most $C$ to $\sum_t(1-x_{c(t)}(t))$, we have $\frac1n\sum_{t<n}(1-x_{c(t)}(t))\to0$. Within a passage of length $\tau$ the minimum of $1-x_{c(t)}(t)$ is at most $C/\tau\to0$, so every vertex lies in the $\omega$-limit set.
+
+Suppose the Ces\`aro means converge to $q$. By Lemma~\ref{lem:shares} and the remark after it, $\frac1n\log x_j(n)\to g_jq_{j+1}-l_{j-1}q_{j-1}$ for every $j$. This limit is at most $0$ because $x_j\le1$. Every $j$ is the resident of infinitely many entries, and at an entry at $j$ we have $x_j\ge1-\delta-ke^{-M}\ge\frac12$; along these times $\frac1n\log x_j(n)\to0$, so the limit is $0$. Lemma~\ref{lem:product} now gives that $m$ is even and that some class satisfies~\eqref{eq:test} with equality, contrary to the hypothesis.
+\end{proof}
+
+\section{A four-cycle with two kinds of orbits}\label{sec:example}
+
+In this section $m=4$ and $(w_0,w_1,w_2,w_3)=(\frac12,\frac{11}{20},\frac12,\frac{11}{20})$. System~(10) of~\cite{GEMM25} reads $x_1'=x_1(1-ax_2+bx_4)$, $x_2'=x_2(1+ax_1-cx_3)$, $x_3'=x_3(1+cx_2-dx_4)$, $x_4'=x_4(1-bx_1+dx_3)$, a directed cycle $1\to4\to3\to2\to1$ with strengths $b,d,c,a$. Relabelling their types $(1,4,3,2)$ as our $(0,1,2,3)$ turns it into~\eqref{eq:cycle} with $(w_0,w_1,w_2,w_3)=(b,d,c,a)$; balance $w_0w_2=w_1w_3$ is their case $ad=bc$, and our weights are their case~(ii), $ad>bc$, with $a=d=\frac{11}{20}$, $b=c=\frac12$. Their edge $\Gamma_{24}$ is our edge between types $1$ and $3$.
+
+Here $\log1.5<-\log0.45$ and $\log1.55<-\log0.5$, so neither class passes, and Theorem~\ref{thm:main}(ii) gives an open set of divergent orbits. The ratios are $r_0=r_2=\log2/\log1.55=1.5816$ and $r_1=r_3=\rho:=\log(1/0.45)/\log1.5=1.9694$.
+
+\begin{proposition}\label{prop:conv}
+If $x$ is interior, $|x_1-\frac12|<\frac1{400}$, $|x_3-\frac12|<\frac1{400}$ and $x_0+x_2<\frac1{16000}$, then $x(t)$ converges to a point $(0,y_1,0,y_3)$ with $|y_1-\frac12|,|y_3-\frac12|\le\frac{3}{400}$.
+\end{proposition}
+
+\begin{proof}
+As long as $|x_1-\frac12|,|x_3-\frac12|\le\frac1{100}$, the payoffs $(Ax)_0=\frac12x_1-\frac{11}{20}x_3$ and $(Ax)_2=\frac12x_3-\frac{11}{20}x_1$ are at most $-\frac1{40}+\frac{1}{100}(\frac12+\frac{11}{20})<-\frac1{80}$, so $x_0+x_2$ decreases by the factor $1-\frac1{80}$ per step and its sum over these steps is at most $80(x_0+x_2)(0)<\frac1{200}$. The coordinates $x_1,x_3$ change per step by at most $x_0+x_2$, so they stay within $\frac1{400}+\frac1{200}<\frac1{100}$ of $\frac12$ for all time, by induction, and converge.
+\end{proof}
+
+The limits lie in the segment $Q=\{A x\le0\}\cap\Gamma_{24}$ of~\cite[case~(ii)]{GEMM25}, which here is $\{(0,y_1,0,y_3): y_1/y_3\in[\frac{10}{11},\frac{11}{10}]\}$.
+
+\begin{proposition}\label{prop:osc}
+For every $x$ in the open set $U$ of Theorem~\textup{\ref{thm:main}(ii)} for these strengths, the set of accumulation points of $\frac1n\sum_{t<n}x(t)$ is the segment $\{(0,s,0,1-s):\frac1{1+\rho}\le s\le\frac{\rho}{1+\rho}\}$, with $\frac1{1+\rho}=0.3368$.
+\end{proposition}
+
+\begin{proof}
+Let the $n$-th entry be at $i_n=i_0-n$ with first depth $d_n$. By~\eqref{eq:passage} with $k=2$, $d_{n+1}=D_2^{(n)}+O(1)$ and $D_2^{(n+1)}=r_{i_n}d_n+O(1)$, so $d_{n+2}=r_{i_n}d_n+O(1)$. Along the passages with odd resident, $d_{n+2}=\rho d_n+O(1)$ with $d_n\to\infty$, so $d_n\rho^{-n/2}\to c>0$ along that parity of $n$; along the even residents $d_n=O(1.5816^{n/2})$. The length of passage $n$ is $d_n/g_{i_n-1}+O(1)$, and $g_{i_n-1}=\log1.5$ for odd $i_n$. Since $\rho>1.5816$, the time spent in passages with even resident is $o(n)$, and the odd-resident passages, which alternate between residents $1$ and $3$, have lengths $c'\rho^{j}(1+o(1))$ in their order of occurrence. By the proof of Theorem~\ref{thm:main}(ii), the Ces\`aro means differ by $o(1)$ from the vector of time shares of the residents. At the end of an odd-resident passage, its resident has share $\sum_{j\ge0}\rho^{-2j}/\sum_{j\ge0}\rho^{-j}+o(1)=\frac{\rho}{1+\rho}+o(1)$ and the other odd resident has the rest. During the next odd-resident passage the shares move monotonically, in steps tending to zero, to the opposite end. Hence the accumulation set is the whole segment and nothing else.
+\end{proof}
+
+So the divergent orbits also have their Ces\`aro means near the edge $\Gamma_{24}$, but they oscillate along a segment strictly containing $Q$, while their $\omega$-limit sets contain all four vertices.
+
+\begin{proposition}\label{prop:rational}
+Let $h=2^{-150000}$. The Ces\`aro means of the orbit of $x=(\frac{124}{125}-2h,\frac1{125},h,h)$ diverge.
+\end{proposition}
+
+\begin{proof}
+We run the proof of Theorem~\ref{thm:main}(ii) with explicit constants, $\delta=0.01$ and $a=0.45$. The point $x$ is an entry at $0$ with $x_1=0.008\in[0.0045,0.01]$ and depths $D_1=D_2=150000\log2=103972.08$.
+
+\emph{One passage.} Consider an entry at $i$ with $M\ge10^4$ and $(N+1)e^{-M/2}\le0.01$, and bound the neutral coordinate $z=x_{i+2}$ temporarily by $0.01$. Until the invader $u$ reaches $0.01$, the resident has mass at least $0.97$, so the factor of $u$ is at least $1+0.5\cdot0.97-0.55\cdot0.01>1.47$ and that of $v$ at most $0.53$. The sums of $x_v$ and $x_u$ over these steps are at most $0.01/0.47$ and $0.01\cdot1.47/0.47$, together less than $0.064$. The log factor of $z$ is $\log(1+w_{i+2}x_u-w_{i+1}x_v)$, of modulus at most $\frac{0.55}{0.45}(x_u+x_v)$, so $\log z$ changes by less than $0.1$ and the temporary bound holds. Since $\log1.47>\frac13$, the local part lasts at most $3(N+1)$ steps, and $z$ contributes at most $3(N+1)e^{0.1-M}<0.034$. Hence $\sum(1-x_i)<0.1$ over the local part. The log factors of $u$ and $v$ differ from $g_{i-1}$ and $-l_i$ by at most $\frac{1.1}{0.45}(1-x_i)$, so their accumulated errors are below $0.25$. At the exit $x_u\in[0.01,0.02]$, so $|g_{i-1}T-D_1|<4.9$; as $1.5<r_i<2$ and $-\log0.0045<5.41$, the depth of $v$ at the exit is within $5.41+2\cdot4.9+0.25<16$ of $r_iD_1$. At the exit the two small coordinates have depths at least $M-0.1$ and $1.5M-16$. Every one-step log factor has modulus at most $-\log0.45<0.8$, so during the next $1200$ steps both stay below $10^{-4}$. While $x_i>0.01$, the factor of $u$ is at least $1+0.5\cdot0.01-0.55\cdot10^{-4}>1.0049$, and $0.01\cdot1.0049^{1200}>1$, so $x_i\le0.01$ within $1200$ steps; at that time $x_i\ge0.0045$, which is the next entry. The transition changes each logarithm by at most $960$. Hence~\eqref{eq:passage} holds with $C=1000$ (for the duration we only use $\tau\ge(D_1-4.9)/g_{i-1}$), and $\sum(1-x_i)\le1200.1$ over the passage.
+
+\emph{Iteration.} Two passages map the depth pair $(D_1,D_2)$ to $(r_iD_1,r_{i-1}D_2)$ up to an error of $2\cdot1000+1000=3000$ in each entry. We show by induction that after $n$ pairs of passages both depths lie in $[1.4^nD,2.1^nD]$. The intermediate entry then has depths in $[1.4^nD-1000,2\cdot2.1^nD+1000]$, and both entries satisfy $M\ge10^4$ and $(N+1)e^{-M/2}\le0.01$, using $1.4^n\ge1+0.4n$. The new depths lie in $[1.5\cdot1.4^nD-3000,2\cdot2.1^nD+3000]\subset[1.4^{n+1}D,2.1^{n+1}D]$ because $0.1\cdot1.4^nD\ge3000$. So every passage exists, and the rest of the proof of Theorem~\ref{thm:main}(ii) applies verbatim.
+\end{proof}
+
+\begin{remark}\label{rem:numerics6}
+All constants in this proof, and the induction in logarithmic form for $n<400$, are recomputed in $60$-digit decimal arithmetic by \texttt{code/cert.py} (output \texttt{data/cert.txt}). The value $0.164<0.480$ in the introduction and the other values of the test~\eqref{eq:test}, $r_i$ and $R_b$ quoted here come from \texttt{code/tests.py} (\texttt{data/tests.txt}). Iterating the rational point in logarithmic coordinates (\texttt{code/rational\_point.py}, \texttt{data/rational\_point.tsv}) for $2\cdot10^7$ steps gives eleven passages; the first lasts $237248$ steps against $D/g_3=237241$ and leaves the old loser at depth $164447.1$ against $r_0D=164443.0$, and in all eleven passages the durations and new depths agree with~\eqref{eq:passage} to within $9$. The script \texttt{code/coexistence.py} (\texttt{data/coexistence.tsv}) checks Proposition~\ref{prop:conv} from one starting point, where $\sum_t(x_0+x_2)=1.98\cdot10^{-3}$ against the bound $4\cdot10^{-3}$, and follows an orbit started at an entry with depths $40$ and $50$ for $3\cdot10^7$ steps: the share $x_1/(x_1+x_3)$ of the Ces\`aro means at the ends of odd-resident passages is $0.3368$ and $0.6632$, and the ratios of successive passage lengths approach $1.9694$ and $1.5816$, as in Proposition~\ref{prop:osc}. The same file records the state of $100$ random interior starting points after $10^6$ steps: $88$ are within $0.01$ of a vertex, in the middle of a passage; $10$ are near the segment $Q$ with both missing types decaying; and $2$ are near the edge $\Gamma_{24}$ outside $Q$, where one missing type has positive payoff and is regrowing from a depth of about $10^4$. This is a snapshot, not a statement about limits. All runs work with $\log x$, because in double precision the small coordinates become subnormal and the state freezes near a vertex (see Remark~\ref{rem:numerics7}).
+\end{remark}
+
+\section{Balanced four-cycles}\label{sec:balanced}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:balanced}}]
+Let $m=4$ and $w_0w_2=w_1w_3$. For each parity class $I$ there is a probability vector $p^I$ supported on $I$ with $(p^I)^{\mathsf T}A=0$: on $I=\{0,2\}$ the two equations are $p_0w_0=p_2w_1$ and $p_0w_3=p_2w_2$, which agree by balance, and similarly on $\{1,3\}$. By skew symmetry also $Ap^I=0$. An interior point is fixed if and only if $Ax=0$, that is, $x|_I$ is proportional to $p^I$ for both classes; the interior fixed points form the open segment between $p^{\{0,2\}}$ and $p^{\{1,3\}}$. Boundary orbits converge by Lemma~\ref{lem:acyclic}.
+
+Let $F_I(x)=\prod_{i\in I}(x_i/p^I_i)^{p^I_i}$ and $m_I=\sum_{i\in I}x_i$. By weighted AM--GM, $F_I(x)\le m_I$ with equality at an interior point only if $x|_I=m_Ip^I$, and $F_I(Vx)/F_I(x)=\prod_{i\in I}(1+(Ax)_i)^{p^I_i}\le1+(p^I)^{\mathsf T}Ax=1$. So $F_I(x(t))$ is nonincreasing, and for an interior non-fixed $x$ the sum $F_{\{0,2\}}+F_{\{1,3\}}$ stays at most $\kappa:=F_{\{0,2\}}(x)+F_{\{1,3\}}(x)<1$.
+
+Suppose $F_I(x(t))\to c>0$. Then $F_I(x(t+1))/F_I(x(t))\to1$, and since the factors $1+(Ax)_i$ lie in $[a,2-a]$ and have $p^I$-mean one, the equality case of AM--GM gives $(Ax(t))_i\to0$ for $i\in I$. These two equations have the same one-dimensional solution space, so $x|_{I^c}(t)-m_{I^c}(t)p^{I^c}\to0$ and, by uniform continuity, $F_{I^c}(x(t))-m_{I^c}(t)\to0$. If also $F_{I^c}$ has a positive limit, then $F_I-m_I\to0$ as well and $F_{\{0,2\}}+F_{\{1,3\}}\to1>\kappa$, which is impossible. Otherwise $F_{I^c}\to0$, so $m_{I^c}\to0$ and $x(t)$ approaches the edge spanned by $I$, where $\log F_I$ is strictly concave with maximum $0$ at $p^I$; the level set $\{F_I=c\}$ on this edge has at most two points. The increments $x(t+1)-x(t)$ tend to zero, so the $\omega$-limit set is connected, hence a single point $y$ with $F_I(y)=c$. The two types of $I^c$ tend to zero, so their payoffs at $y$ are not positive (a payoff bounded below by a positive number near $y$ would give geometric growth), and their $p^{I^c}$-weighted mean is $(p^{I^c})^{\mathsf T}Ay=0$; so both vanish, which forces $y=p^I$ and $c=1$, and again $F_{\{0,2\}}+F_{\{1,3\}}\to1$. Hence both $F_I$ tend to zero.
+
+Every $\omega$-limit point $y$ therefore has a zero coordinate in each class, so it lies on one of the four edges $\{y_i+y_{i-1}=1\}$. The $\omega$-limit set is closed and invariant, and on the open edge between $e_i$ and $e_{i-1}$ the coordinate $y_{i-1}$ is multiplied by $1+w_{i-1}y_i>1$, so every orbit there tends to $e_{i-1}$; hence the $\omega$-limit set contains a vertex. Let $\delta=\delta_0$ and $\eta=\frac12\min_jw_j$ as in Section~\ref{sec:passage}, so that the vertex bounds hold where $1-x_i\le4\delta$. If $e_i$ is in the $\omega$-limit set, take times at which $x(t)$ is arbitrarily close to $e_i$. From such a time the orbit leaves $\{x_i>1-\delta\}$ after finitely many steps, because $x_{i-1}>0$ grows by the factor $1+\eta$ there, and up to that exit $x_{i+1}$ decreases. At the exits $x_{i+1}\to0$, $x_i\ge a(1-\delta)$, and $x_{i+2}\to0$ because $F$ of the class of $i$ tends to zero; so the exit points accumulate at a point of the edge between $e_i$ and $e_{i-1}$ with $y_{i-1}\ge\delta$, whose forward orbit tends to $e_{i-1}$. Thus all four vertices lie in the $\omega$-limit set.
+
+Let $\mu$ be a weak limit of the empirical measures $\frac1n\sum_{t<n}\delta_{x(t)}$. It is invariant and supported on the four edges. On an open edge every orbit moves monotonically to a vertex, so no point of an open edge is recurrent, and by Poincar\'e recurrence $\mu$ is supported on the vertices. Applying this to the continuous function $1-\max_iy_i$, which vanishes exactly at the vertices, gives $\frac1n\sum_{t<n}(1-\max_ix_i(t))\to0$. If the Ces\`aro means converged to $q$, Lemma~\ref{lem:shares} with $c(t)$ a maximising index would give $\frac1n\log x_j(n)\to g_jq_{j+1}-l_{j-1}q_{j-1}$; the limit is at most $0$, and it is $0$ because $x_j(n)\ge\frac12$ infinitely often ($e_j$ is in the $\omega$-limit set). By Lemma~\ref{lem:product}, some class would satisfy~\eqref{eq:test} with equality. But $g_0g_2<w_0w_2=w_1w_3<l_1l_3$ and $g_1g_3<l_0l_2$ likewise, a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:numerics7}
+Take all strengths equal to $\frac12$ and $x(0)=(0.4,0.3,0.2,0.1)$. Iterating $2\cdot10^7$ steps in logarithmic coordinates (program \texttt{code/balanced.py}, output in \texttt{data/balanced.tsv}), we find that both $\log F_I$ decrease without bound, the depths grow by the factor $\log2/\log1.5=1.7095$ every two passages, and the Ces\`aro means at the ends of passages cycle through four distinct vectors such as $(0.2276,0.2418,0.3891,0.1415)$ and $(0.4627,0.1682,0.2707,0.0984)$. The same orbit iterated in plain double precision stops changing after $6866$ steps at a point within $3\cdot10^{-15}$ of $e_0$, because subnormal coordinates are rounded back to themselves; such a run would wrongly suggest convergence to a vertex.
+\end{remark}
+
+\section{Larger interaction matrices}\label{sec:larger}
+
+Faces of the simplex are invariant (Lemma~\ref{lem:basic}(a)), and the restriction of $V$ to the face spanned by a set $W$ of types is the Volterra operator of the principal submatrix $A_{W,W}$. So if some principal submatrix of $A$ is the matrix of a directed cycle with strengths in $(0,1)$ that fails~\eqref{eq:test} for both classes, or of an odd cycle, then (E) fails for $V$. This uses boundary points, so it gives nothing for (E$_{\rm ae}$) or (E$_{\rm gp}$): if types $0,1,2$ form a directed triangle and type $3$ beats all three, then $x_3(t)$ is nondecreasing and, by the argument of~\cite[\S2.1]{GZ12}, every orbit with $x_3(0)>0$ converges to $e_3$, so (E$_{\rm ae}$) holds while (E) fails.
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:four}}]
+If $G(A)$ has no directed cycle, every orbit converges by Lemma~\ref{lem:acyclic}. A directed cycle on at most four vertices has length three or four. If $G(A)$ contains a directed triangle, (E) fails on its face by Theorem~\ref{thm:main}(ii) with $m=3$. If it contains a directed four-cycle $0\to1\to2\to3\to0$ but no directed triangle, then $a_{02}=a_{13}=0$, since $0\to2$ would close $0\to2\to3\to0$ and $2\to0$ would close $0\to1\to2\to0$, and similarly for $1,3$. Then $A$ has the form~\eqref{eq:cycle} and Theorem~\ref{thm:main} applies.
+\end{proof}
+
+\begin{corollary}\label{cor:blocks}
+Let $A$ be block diagonal with $|a_{ij}|<1$, each block having a graph without directed cycles or being a directed cycle as in~\eqref{eq:cycle}. Then (E) holds if and only if every cycle block has even length and a passing parity class.
+\end{corollary}
+
+\begin{proof}
+Types in different blocks are neutral, so the mass $c$ of each block is conserved, and the normalised restriction $y=x|_{\rm block}/c$ follows the Volterra operator with matrix $cA_{\rm block}$. For a cycle block this means strengths $cw_i$. Since $\log(1+cw)/c$ is nonincreasing and $-\log(1-cw)/c$ is nondecreasing in $c$, and both classes of an even cycle have $m/2$ elements, dividing~\eqref{eq:test} at strengths $cw_i$ by $c^{m/2}$ shows that a class passing at $c=1$ passes for every $c\in(0,1]$. So under the condition every block converges, by Theorem~\ref{thm:main}(i) or Lemma~\ref{lem:acyclic}. Conversely, unit mass on a failing block gives a face where (E) fails.
+\end{proof}
+
+For a general matrix put $B_{ij}=\log(1+a_{ij})$ and, for a nonempty set $U$ of types, consider
+\begin{equation}\label{eq:lp}
+ p\ge0,\qquad \sum_{i\in U}p_i=1,\qquad \sum_{i\in U}p_iB_{ij}\ge0\quad(j\in U).
+\end{equation}
+For the cycle~\eqref{eq:cycle} with $U=\mathbb Z_m$, \eqref{eq:lp} is feasible exactly when some class passes (see the proof of Corollary~\ref{cor:lpfour}).
+
+\begin{theorem}\label{thm:lp}
+Let $|a_{ij}|<1$. If~\eqref{eq:lp} is feasible for every nonempty $U$, then every orbit of $V$ converges.
+\end{theorem}
+
+\begin{proof}
+\emph{Feasible vectors live on neutral sets.} Let $p$ solve~\eqref{eq:lp} on $U$ and $J=\operatorname{supp}p$. Then $p^{\mathsf T}B_{U,U}p\ge0$, while $p^{\mathsf T}B_{U,U}p=\sum_{\{i,j\}\subset U}p_ip_j\log(1-a_{ij}^2)\le0$; so $a_{ij}=0$ for all $i,j\in J$.
+
+\emph{Stages.} Fix an orbit. We maintain disjoint sets $E$, $R$, $U$ with union $\operatorname{supp}x(0)$, such that $\sum_tx_j(t)<\infty$ for $j\in E$, $x_j(t)$ converges for $j\in R$, and $a_{ij}=0$ for $i\in R$, $j\in U$. Start with $U=\operatorname{supp}x(0)$, $E=R=\varnothing$. Given $U\ne\varnothing$, take $p$ and $J$ as above, let $N$ be the set of $j\in U\setminus J$ with $a_{ij}\ne0$ for some $i\in J$, and $P(x)=\prod_{i\in J}x_i^{p_i}$. For $i\in J$, Lemma~\ref{lem:jensen} gives $\log(1+(Ax)_i)\ge\sum_jx_jB_{ij}+\frac18\Var_x(1+a_{i\cdot})$. After weighting by $p_i$, the columns in $U$ contribute $\sum_{j\in U}x_j\sum_ip_iB_{ij}\ge0$, the columns in $R$ contribute zero, and the columns in $E$ at least $-Cm_E$ with $C=-\log(1-\alpha)$, where $m_W=\sum_{j\in W}x_j$. In the variance keep the pairs $(j,k)$ with $j\in N$, $k\in J$; since $a_{ik}=0$ for $i,k\in J$, this gives at least $m_J\sum_{j\in N}x_ja_{ij}^2$. Hence
+\[
+ \log P(Vx)-\log P(x)\ \ge\ -C\,m_E+c\,m_Jm_N,\qquad c=\tfrac18\min_{j\in N}\sum_{i\in J}p_ia_{ij}^2>0
+\]
+(the last term is absent if $N=\varnothing$). Since $\sum_tm_E(t)<\infty$ and $P\le1$, $P(x(t))$ is bounded below by some $P_{\min}>0$, so $m_J\ge P\ge P_{\min}$ and, summing, $\sum_tm_N(t)<\infty$. A type $i\in J$ interacts only with types in $E\cup N$, so $|x_i(t+1)-x_i(t)|\le m_E(t)+m_N(t)$ and $x_i(t)$ converges. Move $J$ to $R$ and $N$ to $E$, and replace $U$ by $U\setminus(J\cup N)$, which is neutral to the new $R$. Each stage removes $J\ne\varnothing$, so after finitely many stages $U=\varnothing$, and $x(t)$ converges.
+\end{proof}
+
+\begin{corollary}\label{cor:bipartite}
+Let $|a_{ij}|<1$, let the types be split into $L$ and $R$ with $a_{ij}=0$ inside each part, let every positive entry $a_{ij}$ with $i\in L$, $j\in R$ be at least $a>0$ and every negative one at least $-b>-1$, and let $\log(1+a)\ge(|L|-1)(-\log(1-b))$. Then every orbit converges.
+\end{corollary}
+
+\begin{proof}
+We check~\eqref{eq:lp} for every $U$. If $U$ lies in one part, $B_{U,U}=0$. Otherwise, if some $j\in U\cap R$ has $a_{ij}\le0$ for all $i\in U\cap L$, then $p=e_j$ works, since $B_{ji}=\log(1-a_{ij})\ge0$ for $i\in L$ and $B_{ji}=0$ for $i\in R$. If not, the uniform vector on $U\cap L$ works: each column $j\in U\cap R$ contains $\log(1+a_{ij})\ge\log(1+a)$ for some $i$ and at most $|L|-1$ other entries, each at least $\log(1-b)$, and the columns in $L$ vanish.
+\end{proof}
+
+Such graphs can contain many overlapping directed cycles; for instance, with $L=\{0,1,2\}$, $R=\{3,4,5\}$, $a_{i,3+i}=0.8$ and $a_{ij}=-0.25$ for the other $i\in L$, $j\in R$, the graph is complete bipartite with five directed cycles, three of length four and two of length six (listed by \texttt{code/bipartite.py}, which also checks~\eqref{eq:lp} with the vectors of the proof on all $63$ sets $U$ and iterates $20$ random orbits; output \texttt{data/bipartite.txt}).
+
+\begin{corollary}\label{cor:lpfour}
+Let $m\le4$ and $|a_{ij}|<1$. Then (E) holds if and only if~\eqref{eq:lp} is feasible for every nonempty $U$.
+\end{corollary}
+
+\begin{proof}
+Sufficiency is Theorem~\ref{thm:lp}. If the graph induced on $U$ has no directed cycle, a vertex with no incoming edge in $U$ gives the feasible vector $p=e_i$. On a directed cycle~\eqref{eq:cycle} with $U$ its vertex set, let $p$ be feasible and $J=\operatorname{supp}p$, a set of pairwise non-adjacent vertices. Column $j\notin J$ of~\eqref{eq:lp} reads $p_{j-1}g_{j-1}-p_{j+1}l_j\ge0$, so $j+1\in J$ implies $j-1\in J$, and $J$ is closed under subtracting $2$. For odd $m$ this makes $J=\mathbb Z_m$, which is not pairwise non-adjacent; for even $m$, $J$ is a parity class and the column conditions are~\eqref{eq:ratio}, whose solvability is~\eqref{eq:test} for the class $J$. So for $m\le4$, by Corollary~\ref{cor:four}, (E) fails exactly when some $U$ spans a directed triangle or a directed four-cycle with zero diagonals and no passing class, and such $U$ are infeasible. Conversely, if some $U$ is infeasible, its induced graph has a directed cycle, so $U$ contains a directed triangle or is a four-cycle with zero diagonals; in the second case no class passes. Either way (E) fails.
+\end{proof}
+
+\section*{Open problems}
+
+We list the questions at which the arguments above stop; to our knowledge they are open.
+
+\emph{1. Unit strengths.} Does Theorem~\ref{thm:main} hold when some $w_i=1$, reading $l_i=+\infty$? For $m=3$ the failure of (E) is known~\cite{GZ04} (see~\cite[Theorem~1]{GZ12}), but the open set of part~(ii) is not stated there. The proof of Section~\ref{sec:conv} goes through unchanged when the unit strengths lie in the passing class $I$ (then $1+a_{ij}\in(0,2]$ in every row used, and positivity of interior coordinates follows from $V(x)_k\ge x_k^2$). The divergence proof stops at Proposition~\ref{prop:passage}: at the vertex $e_i$ with $w_i=1$ the loser's factor is $1-x_i+w_{i+1}x_{i+2}$, whose logarithm is not Lipschitz near $e_i$, so the depth of the loser after a passage is no longer $r_iD_1+O(1)$ and the bookkeeping of Section~\ref{sec:div} has no fixed linear part.
+
+\emph{2. Necessity of the linear-programming test.} For $|a_{ij}|<1$ and $m\ge5$, does (E) imply that~\eqref{eq:lp} is feasible for every $U$? By Corollary~\ref{cor:lpfour} this holds for $m\le4$, and a positive answer would also show that (E) implies convergence of every orbit. By the minimax theorem, infeasibility of~\eqref{eq:lp} on $U$ means that some probability vector $y$ on $U$ has $\sum_jB_{ij}y_j<0$ for every $i\in U$: every type would lose on average if the orbit spent the fractions $y_j$ of its time near the vertices $e_j$. The divergence proof uses that each vertex has exactly one invader, so that the itinerary is forced and Proposition~\ref{prop:passage} applies; when several types can invade a vertex, as soon as two cycles share a vertex, the itinerary is no longer determined, and we do not know how to realise the time shares $y$.
+
+\emph{3. Odd and balanced cycles of length at least five.} For odd $m$, and for even $m$ with $\prod_{i\text{ even}}w_i=\prod_{i\text{ odd}}w_i$, the cycle has an interior fixed point $p$ with $p^{\mathsf T}A=0$, and $\prod_i(x_i/p_i)^{p_i}$ decreases along orbits, as in Section~\ref{sec:balanced}. Do all interior non-fixed points then have divergent Ces\`aro means? For $m=3$ this follows from the argument of Theorem~\ref{thm:balanced}, and for $m=4$ it is Theorem~\ref{thm:balanced}. For odd $m$ conditions (P1)--(P2) of~\cite[Definition~11.3]{Muk26} hold, since $\ker A$ is spanned by $p$ and by the weighted AM--GM inequality, so~\cite[Corollary~11.8]{Muk26} would give a positive answer once its coding and residence conditions (P3)--(P4) are verified; Proposition~\ref{prop:passage} provides residence estimates only for orbits already near the heteroclinic cycle. For $m\ge5$ the argument stops at the step where invariant measures are placed on the vertices: boundary orbits converge, so invariant measures on the boundary live on fixed points, but for $m\ge5$ these include whole faces spanned by pairwise neutral types, and the limit $\frac1n\log x_j(n)$ is no longer determined by the vector of Ces\`aro means, so Lemma~\ref{lem:product} cannot be applied.
+
+\emph{4. Typical orbits of an unbalanced failing four-cycle.} For the strengths of Section~\ref{sec:example}, is every interior orbit either convergent to a point of the segment $Q$ or Ces\`aro divergent with all four vertices in its $\omega$-limit set? Is the divergent set of full measure in the complement of the basin of $Q$? Proposition~\ref{prop:passage} needs an entry with large and comparable depths, and nothing in the argument says that a general orbit reaches one; the Lyapunov functions of Section~\ref{sec:balanced} are not available, because without balance there is no $p\ge0$ with $p^{\mathsf T}A=0$. In the experiment of Remark~\ref{rem:numerics6}, $88$ of $100$ random starting points are cycling after $10^6$ steps and $10$ are approaching $Q$, while $2$ are near $\Gamma_{24}$ outside $Q$, where a missing type has positive payoff and therefore regrows, so orbits can also spend long stretches near the neutral edge, which the passage estimate does not describe.
+
+\emph{5. Four types under the almost-everywhere reading.} For $m=4$, $|a_{ij}|<1$ and zero entries allowed, decide (E$_{\rm ae}$) and (E$_{\rm gp}$). Corollary~\ref{cor:four} settles (E), and~\cite{GZ12} treats matrices with all off-diagonal entries nonzero (in their \S3 also of modulus different from one). The face argument stops here because it only produces divergent points on the boundary; the example of a triangle dominated by a fourth type shows that (E$_{\rm ae}$) can hold while (E) fails, and the cases in which some, but not all, entries between the fourth type and a directed triangle vanish are not covered by either argument.
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:numerics6} and~\ref{rem:numerics7} and of the example after Corollary~\ref{cor:bipartite}, which check the certificate of Proposition~\ref{prop:rational}, compute the values of the test and iterate the orbits in logarithmic coordinates, are in the directory \texttt{code/} distributed with the source of this paper, and their outputs are in \texttt{data/}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:main} and~\ref{thm:balanced}, Corollaries~\ref{cor:four} and~\ref{cor:blocks}, Theorem~\ref{thm:lp} with Corollary~\ref{cor:bipartite}, and Propositions~\ref{prop:conv} and~\ref{prop:rational} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently; one of them found Proposition~\ref{prop:osc}. An agent running Anthropic's Claude wrote the text, Corollary~\ref{cor:lpfour} and the programs in \texttt{code/}. No proof assistant was used. The problem is due to Ganikhodzhaev and Rozikov~\cite{GR09}; the three-type theorem is due to Ganikhodzhaev and Zanin~\cite{GZ04}, and the time-outside-neighbourhoods argument and the logarithmic matrix to Ganikhodjaev and Zanin~\cite{GZ12}; system~(10) and its cases are due to Ganikhodzhaev, Eshmamatova, Muminov and Masharipov~\cite{GEMM25}; the results cited from these works are due to their authors. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Gan93}
+R.~N.~Ganikhodzhaev,
+\emph{Quadratic stochastic operators, Lyapunov functions, and tournaments},
+Russian Acad.\ Sci.\ Sb.\ Math.\ \textbf{76} (1993), no.~2, 489--506. \url{https://doi.org/10.1070/SM1993v076n02ABEH003423}
+
+\bibitem{GEMM25}
+R.~N.~Ganikhodzhaev, D.~B.~Eshmamatova, U.~R.~Muminov and S.~I.~Masharipov,
+\emph{Degenerate cases in discrete Lotka--Volterra dynamical systems} (in Russian),
+Izv.\ VUZ.\ Applied Nonlinear Dynamics \textbf{33} (2025), no.~2, 165--183. \url{https://doi.org/10.18500/0869-6632-003153}
+
+\bibitem{GGJ15}
+N.~N.~Ganikhodjaev, R.~N.~Ganikhodjaev and U.~U.~Jamilov,
+\emph{Quadratic stochastic operators and zero-sum game dynamics},
+Ergodic Theory Dynam.\ Systems \textbf{35} (2015), no.~5, 1443--1473. \url{https://doi.org/10.1017/etds.2013.109}
+
+\bibitem{GJM12}
+N.~N.~Ganikhodjaev, U.~U.~Jamilov and R.~T.~Mukhitdinov,
+\emph{Hamiltonian cycle on the set of genotypes and non-ergodic quadratic stochastic operators},
+preprint, 2012, arXiv:1204.1809v1.
+
+\bibitem{GMB25}
+R.~N.~Ganikhodzhaev, S.~I.~Masharipov and Zh.~Kh.~Bekturdieva,
+\emph{Degenerate cases in Lotka--Volterra systems acting in the simplex $S^3$} (in Russian),
+Itogi Nauki i Tekhniki. Sovrem.\ Mat.\ Prilozh.\ Temat.\ Obz.\ \textbf{244} (2025), 131--139. \url{https://doi.org/10.36535/2782-4438-2025-244-131-139}
+
+\bibitem{GMR11}
+N.~Ganikhodzhaev, F.~Mukhamedov and U.~Rozikov,
+\emph{Quadratic stochastic operators and processes: results and open problems},
+Infin.\ Dimens.\ Anal.\ Quantum Probab.\ Relat.\ Top.\ \textbf{14} (2011), no.~2, 279--335. \url{https://doi.org/10.1142/S0219025711004365}
+
+\bibitem{GR09}
+R.~N.~Ganikhodzhaev and U.~A.~Rozikov,
+\emph{Quadratic stochastic operators: results and open problems},
+preprint, 2009, arXiv:0902.4207v2.
+
+\bibitem{GZ04}
+N.~N.~Ganikhodzhaev and D.~V.~Zanin,
+\emph{On a necessary condition for the ergodicity of quadratic operators defined on the two-dimensional simplex},
+Russian Math.\ Surveys \textbf{59} (2004), no.~3, 571--572. \url{https://doi.org/10.1070/RM2004v059n03ABEH000744}
+
+\bibitem{GZ12}
+N.~Ganikhodjaev and D.~Zanin,
+\emph{Ergodic Volterra quadratic transformations of the simplex} (in Russian),
+preprint, 2012, arXiv:1205.3841v1; published as \emph{Ergodic Volterra quadratic mappings of the simplex}, in: Networks, Games, and Dynamics, Trends in Mathematics, Springer, 2025, 233--246, \url{https://doi.org/10.1007/978-3-032-09176-5_9}. Theorem numbers refer to the arXiv version.
+
+\bibitem{Gau92}
+A.~Gaunersdorfer,
+\emph{Time averages for heteroclinic attractors},
+SIAM J.\ Appl.\ Math.\ \textbf{52} (1992), no.~5, 1476--1489. \url{https://doi.org/10.1137/0152085}
+
+\bibitem{HHJ87}
+J.~Hofbauer, V.~Hutson and W.~Jansen,
+\emph{Coexistence for systems governed by difference equations of Lotka--Volterra type},
+J.\ Math.\ Biol.\ \textbf{25} (1987), no.~5, 553--570. \url{https://doi.org/10.1007/BF00276199}
+
+\bibitem{JL16}
+U.~U.~Jamilov and M.~Ladra,
+\emph{Non-ergodicity of uniform quadratic stochastic operators},
+Qual.\ Theory Dyn.\ Syst.\ \textbf{15} (2016), no.~1, 257--271. \url{https://doi.org/10.1007/s12346-015-0145-0}
+
+\bibitem{JM22a}
+U.~Jamilov and F.~Mukhamedov,
+\emph{A class of Lotka--Volterra operators with historical behavior},
+Results Math.\ \textbf{77} (2022), no.~4, Paper No.~169. \url{https://doi.org/10.1007/s00025-022-01706-4}
+
+\bibitem{JM22b}
+U.~Jamilov and F.~Mukhamedov,
+\emph{Historical behavior for a class of Lotka--Volterra systems},
+Math.\ Methods Appl.\ Sci.\ \textbf{45} (2022), no.~17, 11380--11389. \url{https://doi.org/10.1002/mma.8455}
+
+\bibitem{JM24}
+U.~Jamilov and F.~Mukhamedov,
+\emph{Takens' the last problem and Stein--Ulam spiral type maps},
+J.\ Math.\ Anal.\ Appl.\ \textbf{531} (2024), no.~1, Paper No.~127813. \url{https://doi.org/10.1016/j.jmaa.2023.127813}
+
+\bibitem{JM26}
+U.~Jamilov and F.~Mukhamedov,
+\emph{Non-ergodicity of $\mathbf p$-Stein--Ulam maps},
+Mediterr.\ J.\ Math.\ \textbf{23} (2026), no.~3, Paper No.~123. \url{https://doi.org/10.1007/s00009-026-03127-x}
+
+\bibitem{JNW16}
+J.~Jiang, L.~Niu and Y.~Wang,
+\emph{On heteroclinic cycles of competitive maps via carrying simplices},
+J.\ Math.\ Biol.\ \textbf{72} (2016), no.~4, 939--972. \url{https://doi.org/10.1007/s00285-015-0920-1}
+
+\bibitem{MJP19}
+F.~Mukhamedov, U.~Jamilov and A.~Pirnapasov,
+\emph{On nonergodic uniform Lotka--Volterra operators},
+Math.\ Notes \textbf{105} (2019), no.~1--2, 258--264. \url{https://doi.org/10.1134/S0001434619010280}
+
+\bibitem{Muk26}
+F.~Mukhamedov,
+\emph{Full-measure historic behavior and emergence in simplex dynamics},
+arXiv preprint 2609.18979v1, 2026.
+
+\bibitem{MPR26}
+F.~Mukhamedov, Ch.~H.~Pah and A.~Rosli,
+\emph{Historic behaviour for a Lotka--Volterra operator on the 3D-simplex},
+Phys.\ Scr.\ \textbf{101} (2026), 285209. \url{https://doi.org/10.1088/1402-4896/ae86c6}
+
+\bibitem{Sab15a}
+M.~Saburov,
+\emph{A class of nonergodic Lotka--Volterra operators},
+Math.\ Notes \textbf{97} (2015), no.~5--6, 759--763. \url{https://doi.org/10.1134/S0001434615050107}
+
+\bibitem{Sab15b}
+M.~Saburov,
+\emph{On divergence of any order Ces\`aro mean of Lotka--Volterra operators},
+Ann.\ Funct.\ Anal.\ \textbf{6} (2015), no.~4, 247--254. \url{https://doi.org/10.15352/afa/06-4-247}
+
+\bibitem{SU64}
+P.~R.~Stein and S.~M.~Ulam,
+\emph{Non-linear transformation studies on electronic computers},
+Rozprawy Mat.\ \textbf{39} (1964), 1--66.
+
+\bibitem{Ula60}
+S.~M.~Ulam,
+\emph{A Collection of Mathematical Problems},
+Interscience Tracts in Pure and Applied Mathematics, no.~8, Interscience, New York, 1960.
+
+\bibitem{Zak78}
+M.~I.~Zakharevich,
+\emph{On the behaviour of trajectories and the ergodic hypothesis for quadratic mappings of a simplex},
+Russian Math.\ Surveys \textbf{33} (1978), no.~6, 265--266. \url{https://doi.org/10.1070/RM1978v033n06ABEH003890}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
